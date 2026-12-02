@@ -11,6 +11,7 @@ const readFixture = (filename) =>
 
 describe("genDiff", () => {
   const expectedStylish = readFixture("expected_stylish.txt");
+  const expectedPlain = readFixture("expected_plain.txt");
 
   test.each([
     ["json", "file1.json", "file2.json"],
@@ -22,6 +23,13 @@ describe("genDiff", () => {
 
     expect(genDiff(filepath1, filepath2)).toBe(expectedStylish);
     expect(genDiff(filepath1, filepath2, "stylish")).toBe(expectedStylish);
+  });
+
+  test.each([
+    ["json", "file1.json", "file2.json"],
+    ["yml and yaml", "file1.yml", "file2.yaml"],
+  ])("compares nested %s files in plain format", (_format, file1, file2) => {
+    expect(genDiff(getFixturePath(file1), getFixturePath(file2), "plain")).toBe(expectedPlain);
   });
 
   test("works with relative paths", () => {
