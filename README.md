@@ -119,8 +119,35 @@ Property 'group2' was removed
 Property 'group3' was added with value: [complex value]
 ```
 
+### Ejemplo: formato `json`
+
+Devuelve el árbol de diferencias como JSON, para que lo usen otros programas. Cada nodo tiene `key` y `type` (`added`, `removed`, `unchanged`, `changed` o `nested`), además de `value`, `value1`/`value2` o `children`.
+
+```bash
+gendiff --format json __fixtures__/file1.json __fixtures__/file2.json
+```
+
+```json
+[
+  {
+    "key": "common",
+    "type": "nested",
+    "children": [
+      {
+        "key": "follow",
+        "type": "added",
+        "value": false
+      },
+      ...
+    ]
+  },
+  ...
+]
+```
+
 ### Grabaciones
 
+- Comparación en formato `json`: [https://asciinema.org/a/hPj4hUGXgYc953L6](https://asciinema.org/a/hPj4hUGXgYc953L6)
 - Comparación en formato `plain`: [https://asciinema.org/a/bIJXrBSTYmMS9TnU](https://asciinema.org/a/bIJXrBSTYmMS9TnU)
 - Comparación de estructuras anidadas (JSON y YAML) en formato `stylish`: [https://asciinema.org/a/g5cJG4CiJZg07tee](https://asciinema.org/a/g5cJG4CiJZg07tee)
 - Ayuda y comparación de archivos JSON planos: [https://asciinema.org/a/eYTAUrpFCjNo2fkN](https://asciinema.org/a/eYTAUrpFCjNo2fkN)
