@@ -43,38 +43,67 @@ make test           # ejecuta las pruebas con Vitest
 make test-coverage  # ejecuta las pruebas y comprueba el umbral de cobertura
 ```
 
-### Ejemplo: comparación de archivos JSON planos
+### Ejemplo: formato `stylish` (por defecto)
+
+Compara estructuras anidadas en archivos JSON y YAML (`.json`, `.yml`, `.yaml`), que también se pueden mezclar:
 
 ```bash
 gendiff __fixtures__/file1.json __fixtures__/file2.json
+gendiff --format stylish __fixtures__/file1.yml __fixtures__/file2.yaml
 ```
 
 ```
 {
-  - follow: false
-    host: codica.io
-  - proxy: 123.234.53.22
-  - timeout: 50
-  + timeout: 20
-  + verbose: true
+    common: {
+      + follow: false
+        setting1: Value 1
+      - setting2: 200
+      - setting3: true
+      + setting3: null
+      + setting4: blah blah
+      + setting5: {
+            key5: value5
+        }
+        setting6: {
+            doge: {
+              - wow: 
+              + wow: so much
+            }
+            key: value
+          + ops: vops
+        }
+    }
+    group1: {
+      - baz: bas
+      + baz: bars
+        foo: bar
+      - nest: {
+            key: value
+        }
+      + nest: str
+    }
+  - group2: {
+        abc: 12345
+        deep: {
+            id: 45
+        }
+    }
+  + group3: {
+        deep: {
+            id: {
+                number: 45
+            }
+        }
+        fee: 100500
+    }
 }
 ```
 
-Grabación de la ayuda y de la comparación de dos archivos JSON planos:
-[https://asciinema.org/a/eYTAUrpFCjNo2fkN](https://asciinema.org/a/eYTAUrpFCjNo2fkN)
+### Grabaciones
 
-### Ejemplo: comparación de archivos YAML planos
-
-Se admiten archivos con extensión `.yml` y `.yaml`, y también se pueden mezclar con JSON.
-
-```bash
-gendiff __fixtures__/file1.yml __fixtures__/file2.yaml
-```
-
-El resultado es el mismo que con los archivos JSON.
-
-Grabación de la comparación de dos archivos YAML planos:
-[https://asciinema.org/a/lL1u374HSSn6bUzb](https://asciinema.org/a/lL1u374HSSn6bUzb)
+- Comparación de estructuras anidadas (JSON y YAML) en formato `stylish`: [https://asciinema.org/a/g5cJG4CiJZg07tee](https://asciinema.org/a/g5cJG4CiJZg07tee)
+- Ayuda y comparación de archivos JSON planos: [https://asciinema.org/a/eYTAUrpFCjNo2fkN](https://asciinema.org/a/eYTAUrpFCjNo2fkN)
+- Comparación de archivos YAML planos: [https://asciinema.org/a/lL1u374HSSn6bUzb](https://asciinema.org/a/lL1u374HSSn6bUzb)
 
 ---
 
