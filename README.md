@@ -33,6 +33,23 @@ Opciones:
 - `-V, --version`: muestra la versión
 - `-h, --help`: muestra la ayuda
 
+### Ejemplo: comparación de archivos JSON planos
+
+```bash
+gendiff __fixtures__/file1.json __fixtures__/file2.json
+```
+
+```
+{
+  - follow: false
+    host: codica.io
+  - proxy: 123.234.53.22
+  - timeout: 50
+  + timeout: 20
+  + verbose: true
+}
+```
+
 ---
 
 <details>
