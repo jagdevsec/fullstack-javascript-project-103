@@ -50,6 +50,9 @@ gendiff __fixtures__/file1.json __fixtures__/file2.json
 }
 ```
 
+Grabación de la ayuda y de la comparación de dos archivos JSON planos:
+[https://asciinema.org/a/eYTAUrpFCjNo2fkN](https://asciinema.org/a/eYTAUrpFCjNo2fkN)
+
 ---
 
 <details>
