@@ -1,0 +1,29 @@
+{
+  "name": "@hexlet/code",
+  "version": "1.0.0",
+  "description": "Compares two configuration files and shows a difference.",
+  "type": "module",
+  "bin": {
+    "gendiff": "bin/gendiff.js"
+  },
+  "scripts": {
+    "lint": "eslint ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jagdevsec/fullstack-javascript-project-103.git"
+  },
+  "homepage": "https://github.com/jagdevsec/fullstack-javascript-project-103#readme",
+  "bugs": {
+    "url": "https://github.com/jagdevsec/fullstack-javascript-project-103/issues"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "commander": "^15.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  }
+}

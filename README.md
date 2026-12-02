@@ -13,16 +13,18 @@ Así debería funcionar: https://asciinema.org/a/Pe6QypnLEmFWssNAjCOJN1iii
 
 ## Instalación
 
-<!-- Describa la instalación: clonación, dependencias, variables de entorno -->
-
 ```bash
 git clone https://github.com/jagdevsec/fullstack-javascript-project-103.git
 cd fullstack-javascript-project-103
+npm ci
+npm link
 ```
 
 ## Uso
 
-<!-- Agregue ejemplos de ejecución y una grabación de asciinema: esto es lo que miran los empleadores -->
+```bash
+gendiff -h
+```
 
 ---
 
