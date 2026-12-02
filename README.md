@@ -63,6 +63,19 @@ gendiff __fixtures__/file1.json __fixtures__/file2.json
 Grabación de la ayuda y de la comparación de dos archivos JSON planos:
 [https://asciinema.org/a/eYTAUrpFCjNo2fkN](https://asciinema.org/a/eYTAUrpFCjNo2fkN)
 
+### Ejemplo: comparación de archivos YAML planos
+
+Se admiten archivos con extensión `.yml` y `.yaml`, y también se pueden mezclar con JSON.
+
+```bash
+gendiff __fixtures__/file1.yml __fixtures__/file2.yaml
+```
+
+El resultado es el mismo que con los archivos JSON.
+
+Grabación de la comparación de dos archivos YAML planos:
+[https://asciinema.org/a/lL1u374HSSn6bUzb](https://asciinema.org/a/lL1u374HSSn6bUzb)
+
 ---
 
 <details>
