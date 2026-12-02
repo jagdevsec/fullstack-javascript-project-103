@@ -1,6 +1,7 @@
 # Calculadora de diferencias
 
 [![hexlet-check](https://github.com/jagdevsec/fullstack-javascript-project-103/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/jagdevsec/fullstack-javascript-project-103/actions)
+[![ci](https://github.com/jagdevsec/fullstack-javascript-project-103/actions/workflows/ci.yml/badge.svg)](https://github.com/jagdevsec/fullstack-javascript-project-103/actions/workflows/ci.yml)
 
 Aprenderás a crear aplicaciones de línea de comandos (CLI), analizar y formatear datos en JSON y YAML. Además, explorarás el diseño de la arquitectura de aplicaciones y la escritura de pruebas unitarias.
 
@@ -32,6 +33,15 @@ Opciones:
 - `-f, --format <type>`: formato de salida
 - `-V, --version`: muestra la versión
 - `-h, --help`: muestra la ayuda
+
+## Desarrollo
+
+```bash
+make install        # instala las dependencias
+make lint           # ejecuta ESLint
+make test           # ejecuta las pruebas con Vitest
+make test-coverage  # ejecuta las pruebas y comprueba el umbral de cobertura
+```
 
 ### Ejemplo: comparación de archivos JSON planos
 
