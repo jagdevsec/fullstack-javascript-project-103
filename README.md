@@ -24,7 +24,14 @@ npm link
 
 ```bash
 gendiff -h
+gendiff [options] <filepath1> <filepath2>
 ```
+
+Opciones:
+
+- `-f, --format <type>`: formato de salida
+- `-V, --version`: muestra la versión
+- `-h, --help`: muestra la ayuda
 
 ---
 
