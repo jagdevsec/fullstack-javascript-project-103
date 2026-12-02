@@ -10,15 +10,17 @@ const readFixture = (filename) =>
   fs.readFileSync(getFixturePath(filename), "utf-8").trim();
 
 describe("genDiff", () => {
-  test("compares flat json files", () => {
-    const expected = readFixture("expected_flat.txt");
-    const actual = genDiff(getFixturePath("file1.json"), getFixturePath("file2.json"));
+  const expected = readFixture("expected_flat.txt");
 
-    expect(actual).toBe(expected);
+  test.each([
+    ["json", "file1.json", "file2.json"],
+    ["yml and yaml", "file1.yml", "file2.yaml"],
+    ["mixed json and yaml", "file1.json", "file2.yaml"],
+  ])("compares flat %s files", (_format, file1, file2) => {
+    expect(genDiff(getFixturePath(file1), getFixturePath(file2))).toBe(expected);
   });
 
   test("works with relative paths", () => {
-    const expected = readFixture("expected_flat.txt");
     const actual = genDiff("__fixtures__/file1.json", "__fixtures__/file2.json");
 
     expect(actual).toBe(expected);

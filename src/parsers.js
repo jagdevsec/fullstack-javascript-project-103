@@ -1,5 +1,8 @@
+import { load as parseYaml } from "js-yaml";
+
 const parsers = {
   json: JSON.parse,
+  yaml: parseYaml,
 };
 
 export default function parse(content, format) {
