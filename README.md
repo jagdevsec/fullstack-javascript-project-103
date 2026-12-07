@@ -5,7 +5,7 @@
 
 `gendiff` es una utilidad de línea de comandos que compara dos archivos de configuración y muestra qué cambió entre ellos. Admite JSON y YAML, estructuras anidadas y tres formatos de salida. También se puede usar como biblioteca.
 
-[![Comparación de dos archivos anidados en formato stylish](https://asciinema.org/a/g5cJG4CiJZg07tee.svg)](https://asciinema.org/a/g5cJG4CiJZg07tee)
+[![Comparación de dos archivos anidados en formato stylish](docs/demo.svg)](https://asciinema.org/a/g5cJG4CiJZg07tee)
 
 ## Funcionalidades
 
