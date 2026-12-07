@@ -3,16 +3,48 @@
 [![hexlet-check](https://github.com/jagdevsec/fullstack-javascript-project-103/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/jagdevsec/fullstack-javascript-project-103/actions)
 [![ci](https://github.com/jagdevsec/fullstack-javascript-project-103/actions/workflows/ci.yml/badge.svg)](https://github.com/jagdevsec/fullstack-javascript-project-103/actions/workflows/ci.yml)
 
-Aprenderás a crear aplicaciones de línea de comandos (CLI), analizar y formatear datos en JSON y YAML. Además, explorarás el diseño de la arquitectura de aplicaciones y la escritura de pruebas unitarias.
+`gendiff` es una utilidad de línea de comandos que compara dos archivos de configuración y muestra qué cambió entre ellos. Admite JSON y YAML, estructuras anidadas y tres formatos de salida. También se puede usar como biblioteca.
 
-Proyecto de aprendizaje de Códica: https://app.codica.la/programs/fullstack-javascript
-Así debería funcionar: https://asciinema.org/a/Pe6QypnLEmFWssNAjCOJN1iii
+[![Comparación de dos archivos anidados en formato stylish](https://asciinema.org/a/g5cJG4CiJZg07tee.svg)](https://asciinema.org/a/g5cJG4CiJZg07tee)
+
+## Funcionalidades
+
+- Compara archivos `.json`, `.yml` y `.yaml`, que se pueden mezclar entre sí.
+- Recorre estructuras anidadas de cualquier profundidad.
+- Tres formatos de salida: `stylish` (por defecto), `plain` y `json`.
+- Se puede importar como función desde otro programa.
 
 ## Stack
 
-- JavaScript
+- JavaScript (módulos ES) sobre Node.js
+- [commander](https://www.npmjs.com/package/commander) para la interfaz de línea de comandos
+- [js-yaml](https://www.npmjs.com/package/js-yaml) y [lodash](https://lodash.com/)
+- Vitest con umbral de cobertura del 80 %, ESLint y GitHub Actions
+
+## Cómo está hecho
+
+El programa tiene tres etapas independientes:
+
+1. **Lectura.** `src/parsers.js` elige el parser por la extensión del archivo.
+2. **Árbol de diferencias.** `src/buildDiff.js` compara los dos objetos y devuelve un árbol donde cada nodo tiene una clave y un tipo: `added`, `removed`, `unchanged`, `changed` o `nested`.
+3. **Formato.** Cada archivo de `src/formatters/` convierte ese árbol en texto.
+
+El árbol no sabe nada de cómo se va a mostrar, así que añadir un formato de entrada o de salida consiste en registrar una función más, sin tocar el resto.
+
+```text
+bin/gendiff.js      interfaz de línea de comandos
+src/
+  index.js          función principal
+  parsers.js        JSON y YAML
+  buildDiff.js      árbol de diferencias
+  formatters/       stylish, plain y json
+__tests__/          pruebas con Vitest
+__fixtures__/       archivos de ejemplo y salidas esperadas
+```
 
 ## Instalación
+
+Requisitos: Node.js 22 o superior y npm.
 
 ```bash
 git clone https://github.com/jagdevsec/fullstack-javascript-project-103.git
@@ -24,35 +56,30 @@ npm link
 ## Uso
 
 ```bash
-gendiff -h
 gendiff [options] <filepath1> <filepath2>
 ```
 
-Opciones:
+| Opción | Descripción |
+| --- | --- |
+| `-f, --format <type>` | Formato de salida: `stylish` (por defecto), `plain` o `json`. |
+| `-V, --version` | Muestra la versión. |
+| `-h, --help` | Muestra la ayuda. |
 
-- `-f, --format <type>`: formato de salida
-- `-V, --version`: muestra la versión
-- `-h, --help`: muestra la ayuda
+Como biblioteca:
 
-## Desarrollo
+```js
+import genDiff from "@hexlet/code";
 
-```bash
-make install        # instala las dependencias
-make lint           # ejecuta ESLint
-make test           # ejecuta las pruebas con Vitest
-make test-coverage  # ejecuta las pruebas y comprueba el umbral de cobertura
+console.log(genDiff("file1.json", "file2.yml", "plain"));
 ```
 
-### Ejemplo: formato `stylish` (por defecto)
-
-Compara estructuras anidadas en archivos JSON y YAML (`.json`, `.yml`, `.yaml`), que también se pueden mezclar:
+### Formato `stylish`
 
 ```bash
 gendiff __fixtures__/file1.json __fixtures__/file2.json
-gendiff --format stylish __fixtures__/file1.yml __fixtures__/file2.yaml
 ```
 
-```
+```text
 {
     common: {
       + follow: false
@@ -60,10 +87,6 @@ gendiff --format stylish __fixtures__/file1.yml __fixtures__/file2.yaml
       - setting2: 200
       - setting3: true
       + setting3: null
-      + setting4: blah blah
-      + setting5: {
-            key5: value5
-        }
         setting6: {
             doge: {
               - wow: 
@@ -73,61 +96,38 @@ gendiff --format stylish __fixtures__/file1.yml __fixtures__/file2.yaml
           + ops: vops
         }
     }
-    group1: {
-      - baz: bas
-      + baz: bars
-        foo: bar
-      - nest: {
-            key: value
-        }
-      + nest: str
-    }
   - group2: {
         abc: 12345
-        deep: {
-            id: 45
-        }
     }
-  + group3: {
-        deep: {
-            id: {
-                number: 45
-            }
-        }
-        fee: 100500
-    }
+    ...
 }
 ```
 
-### Ejemplo: formato `plain`
+### Formato `plain`
 
 ```bash
 gendiff --format plain __fixtures__/file1.json __fixtures__/file2.json
 ```
 
-```
+```text
 Property 'common.follow' was added with value: false
 Property 'common.setting2' was removed
 Property 'common.setting3' was updated. From true to null
-Property 'common.setting4' was added with value: 'blah blah'
 Property 'common.setting5' was added with value: [complex value]
-Property 'common.setting6.doge.wow' was updated. From '' to 'so much'
-Property 'common.setting6.ops' was added with value: 'vops'
-Property 'group1.baz' was updated. From 'bas' to 'bars'
 Property 'group1.nest' was updated. From [complex value] to 'str'
 Property 'group2' was removed
-Property 'group3' was added with value: [complex value]
+...
 ```
 
-### Ejemplo: formato `json`
+### Formato `json`
 
-Devuelve el árbol de diferencias como JSON, para que lo usen otros programas. Cada nodo tiene `key` y `type` (`added`, `removed`, `unchanged`, `changed` o `nested`), además de `value`, `value1`/`value2` o `children`.
+Devuelve el árbol de diferencias como JSON, para que lo usen otros programas.
 
 ```bash
 gendiff --format json __fixtures__/file1.json __fixtures__/file2.json
 ```
 
-```json
+```text
 [
   {
     "key": "common",
@@ -147,11 +147,20 @@ gendiff --format json __fixtures__/file1.json __fixtures__/file2.json
 
 ### Grabaciones
 
-- Comparación en formato `json`: [https://asciinema.org/a/hPj4hUGXgYc953L6](https://asciinema.org/a/hPj4hUGXgYc953L6)
-- Comparación en formato `plain`: [https://asciinema.org/a/bIJXrBSTYmMS9TnU](https://asciinema.org/a/bIJXrBSTYmMS9TnU)
-- Comparación de estructuras anidadas (JSON y YAML) en formato `stylish`: [https://asciinema.org/a/g5cJG4CiJZg07tee](https://asciinema.org/a/g5cJG4CiJZg07tee)
-- Ayuda y comparación de archivos JSON planos: [https://asciinema.org/a/eYTAUrpFCjNo2fkN](https://asciinema.org/a/eYTAUrpFCjNo2fkN)
-- Comparación de archivos YAML planos: [https://asciinema.org/a/lL1u374HSSn6bUzb](https://asciinema.org/a/lL1u374HSSn6bUzb)
+- [Estructuras anidadas (JSON y YAML) en formato `stylish`](https://asciinema.org/a/g5cJG4CiJZg07tee)
+- [Formato `plain`](https://asciinema.org/a/bIJXrBSTYmMS9TnU)
+- [Formato `json`](https://asciinema.org/a/hPj4hUGXgYc953L6)
+- [Ayuda y comparación de archivos JSON planos](https://asciinema.org/a/eYTAUrpFCjNo2fkN)
+- [Comparación de archivos YAML planos](https://asciinema.org/a/lL1u374HSSn6bUzb)
+
+## Desarrollo
+
+```bash
+make install        # instala las dependencias
+make lint           # ejecuta ESLint
+make test           # ejecuta las pruebas con Vitest
+make test-coverage  # ejecuta las pruebas y comprueba el umbral de cobertura
+```
 
 ---
 
@@ -164,4 +173,4 @@ Las pruebas se ejecutan en cada commit. El archivo `.github/workflows/hexlet-che
 
 ## Acerca de Códica
 
-[Códica](https://app.codica.la/) es una escuela de programación: programas de aprendizaje propios con práctica, apoyo de mentores y proyectos reales que quedan en su currículum. Este repositorio es uno de esos proyectos.
+Este repositorio es uno de los proyectos del programa [Desarrollo Fullstack con JavaScript](https://app.codica.la/programs/fullstack-javascript) de [Códica](https://app.codica.la/), una escuela de programación con práctica, apoyo de mentores y proyectos reales.
